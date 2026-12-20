@@ -15,6 +15,9 @@ jobs:
   test:
     name: Test & Quality
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [18, 20, 24]
 
     services:
       postgres:
@@ -38,7 +41,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: 'lts/*'
+          node-version: ${{ matrix.node-version }}
           cache: 'npm'
 
       - name: Install dependencies
