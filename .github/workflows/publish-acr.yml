@@ -21,7 +21,7 @@ jobs:
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
       - name: Login to ACR
-        run: az acr login --name acrdotnovi
+        run: az acr login --name acrdotnovi --suffix cqa6afhzfjaxaqff
 
       - name: Build Docker image
         run: docker build -t acrdotnovi-cqa6afhzfjaxaqff.azurecr.io/dotnovi:v1 .
